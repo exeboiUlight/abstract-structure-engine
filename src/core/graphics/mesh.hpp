@@ -19,11 +19,15 @@ namespace ASE {
     };
 
     struct Mesh3D {
+
+        GLsizei countVertex;
+
         unsigned int VAO;
         unsigned int VBO;
         // unsigned int EBO;
 
-        Mesh3D(std::vector<ASE::Vertex3D> vertices);
+        Mesh3D(const std::vector<ASE::Vertex3D>& vertices);
         ~Mesh3D();
+        void Draw();
     };
 };

@@ -7,6 +7,8 @@ add_subdirectory(external/glm)
 
 file(GLOB fucking_SRC
     "src/**.cpp"
+    "src/**/**.cpp"
+    "src/**/**/**.cpp"
 )
 
 add_executable(${PROJECT_NAME} ${fucking_SRC})

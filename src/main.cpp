@@ -1,35 +1,30 @@
 #include <iostream>
 #include <glad/gl.h>
 #include <GLFW/glfw3.h>
+#include <core/graphics/mesh.hpp>
+#include <core/graphics/shader.hpp>
+#include <core/graphics/window.hpp>
 
 int main(void)
 {
-    GLFWwindow* window;
+    ASE::Window window(1200, 600, "abstract structure engine");
 
-    if (!glfwInit())
-        return -1;
+    ASE::Shader shader("shaders/base.frag", "shaders/base.vert");
 
-    window = glfwCreateWindow(640, 480, "Hello World", NULL, NULL);
-    if (!window)
-    {
-        glfwTerminate();
-        return -1;
-    }
+    ASE::Mesh3D mesh({
+        ASE::Vertex3D{glm::vec3{0, 1, 0}, glm::vec3{1, 0, 0}, glm::vec2{0, 0}},
+        ASE::Vertex3D{glm::vec3{1, -1, 0}, glm::vec3{0, 1, 0}, glm::vec2{0, 0}},
+        ASE::Vertex3D{glm::vec3{-1, -1, 0}, glm::vec3{0, 0, 1}, glm::vec2{0, 0}},
+    });
 
-    glfwMakeContextCurrent(window);
+    glClearColor(0.1, 0.1, 0.1, 1);
+    while (window.isClosed()) {
+        window.startFrame();
 
-    if (!gladLoadGL(glfwGetProcAddress)) {
-        std::cout << "Failed to initialize GLAD" << std::endl;
-        return -1;
-    }
+        shader.Use();
+        mesh.Draw();
 
-    while (!glfwWindowShouldClose(window))
-    {
-        glClear(GL_COLOR_BUFFER_BIT);
-
-        glfwSwapBuffers(window);
-
-        glfwPollEvents();
+        window.endFrame();
     }
 
     glfwTerminate();
