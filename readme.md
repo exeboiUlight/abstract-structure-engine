@@ -11,19 +11,19 @@ Arhitecture:
 tasks:
 
 ## not releases tasks
-[x] base architecture
-[x] OpenGL render
-[x] class Mesh
-[x] class Shader
-[x] class Window
-[x] texture loading
-[ ] loading glb and gltf
-[ ] loading obj
-[ ] render 3D models
-[ ] loading fonts
-[ ] realise render font
-[ ] realise GUI for editor
-[ ] realise scripting in lua and scene format with ECS
+- [x] base architecture
+- [x] OpenGL render
+- [x] class Mesh
+- [x] class Shader
+- [x] class Window
+- [x] texture loading
+- [ ] loading glb and gltf
+- [ ] loading obj
+- [ ] render 3D models
+- [ ] loading fonts
+- [ ] realise render font
+- [ ] realise GUI for editor
+- [ ] realise scripting in lua and scene format with ECS
 
 ## pre release tasks
 
