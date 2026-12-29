@@ -11,11 +11,18 @@ ASE::Window::Window(int width, int height, const char* title) {
         std::cout << "Failed to initialize GLAD" << std::endl;
         return;
     }
+
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    glEnable(GL_BLEND);
 }
 
 ASE::Window::~Window() {
     glfwTerminate();
     return;
+}
+
+void ASE::Window::setTitle(const char* title) {
+    glfwSetWindowTitle(window, title);
 }
 
 bool ASE::Window::isClosed() {

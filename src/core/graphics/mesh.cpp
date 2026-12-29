@@ -27,8 +27,8 @@ ASE::Mesh3D::~Mesh3D() {
     glDeleteBuffers(1, &VBO);
 }
 
-void ASE::Mesh3D::Draw() {
+void ASE::Mesh3D::Draw(ASE::MeshRenderType type) {
     glBindVertexArray(VAO);
 
-    glDrawArrays(GL_TRIANGLES, 0, countVertex);
+    glDrawArrays((GLenum)type, 0, countVertex);
 }

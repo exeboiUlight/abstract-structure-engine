@@ -15,6 +15,8 @@ namespace ASE {
             Window(int width, int height, const char* title);
             ~Window();
 
+            void setTitle(const char* title);
+
             bool isClosed();
             void startFrame();
             void endFrame();

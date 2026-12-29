@@ -7,15 +7,17 @@
 #include <glm/glm.hpp>
 
 namespace ASE {
+
+    enum class MeshRenderType {
+        triangle = GL_TRIANGLES,
+        triangleFan = GL_TRIANGLE_FAN,
+        triangleStrip = GL_TRIANGLE_STRIP,
+    };
+
     struct Vertex3D {
         glm::vec3 pos;
         glm::vec3 normal;
         glm::vec2 texCoord;
-    };
-
-    struct Texture {
-        unsigned int id;
-        uint16_t type;
     };
 
     struct Mesh3D {
@@ -28,6 +30,6 @@ namespace ASE {
 
         Mesh3D(const std::vector<ASE::Vertex3D>& vertices);
         ~Mesh3D();
-        void Draw();
+        void Draw(ASE::MeshRenderType type = ASE::MeshRenderType::triangleFan);
     };
 };

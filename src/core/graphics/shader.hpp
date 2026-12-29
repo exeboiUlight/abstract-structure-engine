@@ -4,6 +4,7 @@
 #include <vector>
 #include <fstream>
 #include <glad/gl.h>
+#include <glm/glm.hpp>
 
 namespace ASE {
     struct Shader {
@@ -12,5 +13,13 @@ namespace ASE {
         Shader(const char* fragment, const char* vertex);
         ~Shader();
         void Use();
+
+        void setFloat(const char* name, const float pos);
+        void setInt(const char* name, const int pos);
+        void setBool(const char* name, const bool pos);
+
+        void setVec4(const char* name, const glm::vec4& pos);
+        void setVec3(const char* name, const glm::vec3& pos);
+        void setVec2(const char* name, const glm::vec2& pos);
     };
 };

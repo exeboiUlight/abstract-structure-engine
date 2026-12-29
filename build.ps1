@@ -1,0 +1,1 @@
+cmake -G "MinGW Makefiles" -B bin; cmake --build bin -j16; .\bin\abstract_structur_engine.exe
