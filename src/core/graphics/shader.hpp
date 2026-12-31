@@ -21,5 +21,7 @@ namespace ASE {
         void setVec4(const char* name, const glm::vec4& pos);
         void setVec3(const char* name, const glm::vec3& pos);
         void setVec2(const char* name, const glm::vec2& pos);
+
+        void setMat4(const char* name, const glm::mat4& pos);
     };
 };

@@ -13,8 +13,12 @@ namespace ASE {
     };
 
     enum class Filter {
-        Near    = GL_LINEAR,
-        Nearest = GL_NEAREST,
+        Linear                  = GL_LINEAR,
+        Nearest                 = GL_NEAREST,
+        LinearMipmapNearest     = GL_LINEAR_MIPMAP_NEAREST,
+        LinearMipmapLinear      = GL_LINEAR_MIPMAP_LINEAR,
+        NearestMipmapNearest    = GL_NEAREST_MIPMAP_NEAREST,
+        NearestMipmapLinear     = GL_NEAREST_MIPMAP_LINEAR,
     };
 
     struct Texture {
@@ -22,7 +26,12 @@ namespace ASE {
         int width;
         int height;
 
-        Texture(const char* path, ASE::TextureType type, ASE::Filter filter = ASE::Filter::Near);
+        Texture(const char* path, ASE::TextureType type, ASE::Filter filter = ASE::Filter::Linear, bool flipVertically = true);
+        Texture(const unsigned char* bytes, size_t size, ASE::TextureType type, ASE::Filter filter = ASE::Filter::Linear, bool flipVertically = true);
+        Texture(const Texture&) = delete;
+        Texture& operator=(const Texture&) = delete;
+        Texture(Texture&& other) noexcept;
+        Texture& operator=(Texture&& other) noexcept;
         ~Texture();
 
         void Bind(unsigned int unit = 0);

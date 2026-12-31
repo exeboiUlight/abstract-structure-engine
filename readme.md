@@ -17,13 +17,14 @@ tasks:
 - [x] class Shader
 - [x] class Window
 - [x] texture loading
+- [x] audio player
 - [ ] loading glb and gltf
-- [ ] loading obj
-- [ ] render 3D models
+- [x] render 3D models
 - [ ] loading fonts
 - [ ] realise render font
 - [ ] realise GUI for editor
 - [ ] realise scripting in lua and scene format with ECS
+- [ ] video player
 
 ## pre release tasks
 

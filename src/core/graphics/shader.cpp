@@ -1,5 +1,7 @@
 #include <core/graphics/shader.hpp>
 
+#include <glm/gtc/type_ptr.hpp>
+
 ASE::Shader::Shader(const char* fragment, const char* vertex) {
     shaderProgramm = 0;
 
@@ -103,4 +105,8 @@ void ASE::Shader::setVec3(const char* name, const glm::vec3& pos) {
 }
 void ASE::Shader::setVec2(const char* name, const glm::vec2& pos) {
     glUniform2f(glGetUniformLocation(shaderProgramm, name), pos.x, pos.y);
+}
+
+void ASE::Shader::setMat4(const char* name, const glm::mat4& pos) {
+    glUniformMatrix4fv(glGetUniformLocation(shaderProgramm, name), 1, false, glm::value_ptr(pos));
 }
