@@ -7,3 +7,9 @@
 [submodule "external/imgui"]
 	path = external/imgui
 	url = https://github.com/ocornut/imgui.git
+[submodule "external/openal"]
+	path = external/openal
+	url = https://github.com/kcat/openal-soft.git
+[submodule "external/fast_gltf"]
+	path = external/fast_gltf
+	url = https://github.com/spnda/fastgltf.git
