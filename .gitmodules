@@ -13,3 +13,6 @@
 [submodule "external/fast_gltf"]
 	path = external/fast_gltf
 	url = https://github.com/spnda/fastgltf.git
+[submodule "external/freetype"]
+	path = external/freetype
+	url = https://github.com/freetype/freetype.git
