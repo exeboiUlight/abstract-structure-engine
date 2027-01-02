@@ -84,3 +84,7 @@ glm::vec2 ASE::Window::getSize() {
     glfwGetWindowSize(window, &width, &height);
     return {width, height};
 }
+
+void ASE::Window::setVSync(bool state) {
+    glfwSwapInterval(state);
+}

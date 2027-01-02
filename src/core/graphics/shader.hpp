@@ -8,9 +8,14 @@
 
 namespace ASE {
     struct Shader {
-        unsigned int shaderProgramm;
+        unsigned int shaderProgramm = 0;
 
+        Shader() = default;
         Shader(const char* fragment, const char* vertex);
+        Shader(const Shader&) = delete;
+        Shader& operator=(const Shader&) = delete;
+        Shader(Shader&& other) noexcept;
+        Shader& operator=(Shader&& other) noexcept;
         ~Shader();
         void Use();
 

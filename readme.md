@@ -18,7 +18,8 @@ tasks:
 - [x] class Window
 - [x] texture loading
 - [x] audio player
-- [ ] loading glb and gltf
+- [x] loading glb and gltf
+- [ ] 2D objects (sprite 2D and 3D, gif animations, tileset and tilemap)
 - [x] render 3D models
 - [ ] loading fonts
 - [ ] realise render font

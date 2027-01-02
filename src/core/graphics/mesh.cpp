@@ -9,14 +9,13 @@ ASE::Mesh2D::Mesh2D(const std::vector<ASE::Vertex2D>& vertices) {
     glGenBuffers(1, &VBO);
     glBindBuffer(GL_ARRAY_BUFFER, VBO);
 
-    glBufferData(GL_ARRAY_BUFFER, vertices.size()*sizeof(ASE::Vertex3D), vertices.data(), GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(ASE::Vertex2D), vertices.data(), GL_STATIC_DRAW);
 
-    glVertexAttribPointer(0, 2, GL_FLOAT, false, sizeof(ASE::Vertex3D), reinterpret_cast<const void *>(offsetof(ASE::Vertex3D, pos)));
-    glVertexAttribPointer(1, 2, GL_FLOAT, false, sizeof(ASE::Vertex3D), reinterpret_cast<const void *>(offsetof(ASE::Vertex3D, texCoord)));
+    glVertexAttribPointer(0, 2, GL_FLOAT, false, sizeof(ASE::Vertex2D), reinterpret_cast<const void *>(offsetof(ASE::Vertex2D, pos)));
+    glVertexAttribPointer(1, 2, GL_FLOAT, false, sizeof(ASE::Vertex2D), reinterpret_cast<const void *>(offsetof(ASE::Vertex2D, texCoord)));
 
     glEnableVertexAttribArray(0);
     glEnableVertexAttribArray(1);
-    glEnableVertexAttribArray(2);
 
     countVertex = vertices.size();
 }

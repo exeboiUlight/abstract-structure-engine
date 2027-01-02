@@ -22,12 +22,14 @@ namespace ASE {
     };
 
     struct Texture {
-        unsigned int texture;
-        int width;
-        int height;
+        unsigned int texture = 0;
+        int width = 0;
+        int height = 0;
 
+        Texture() = default;
         Texture(const char* path, ASE::TextureType type, ASE::Filter filter = ASE::Filter::Linear, bool flipVertically = true);
         Texture(const unsigned char* bytes, size_t size, ASE::TextureType type, ASE::Filter filter = ASE::Filter::Linear, bool flipVertically = true);
+        Texture(int width, int height, const unsigned char* pixels, ASE::TextureType type, ASE::Filter filter = ASE::Filter::Linear);
         Texture(const Texture&) = delete;
         Texture& operator=(const Texture&) = delete;
         Texture(Texture&& other) noexcept;

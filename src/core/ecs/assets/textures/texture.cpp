@@ -45,6 +45,20 @@ static bool applyTextureParameters(ASE::TextureType type, ASE::Filter filter) {
     return needsMipmaps;
 }
 
+ASE::Texture::Texture(int width, int height, const unsigned char* pixels, ASE::TextureType type, ASE::Filter filter)
+    : width(width), height(height) {
+    texture = 0;
+
+    glGenTextures(1, &texture);
+    glBindTexture(GL_TEXTURE_2D, texture);
+
+    const bool needsMipmaps = applyTextureParameters(type, filter);
+
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, pixels);
+    if (needsMipmaps) glGenerateMipmap(GL_TEXTURE_2D);
+}
+
 ASE::Texture::Texture(const unsigned char* bytes, size_t size, ASE::TextureType type, ASE::Filter filter, bool flipVertically) {
     texture = 0;
     width = 0;

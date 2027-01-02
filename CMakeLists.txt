@@ -6,6 +6,7 @@ add_subdirectory(external/GLAD)
 add_subdirectory(external/glm)
 add_subdirectory(external/openal)
 add_subdirectory(external/fast_gltf)
+add_subdirectory(external/freetype)
 
 file(GLOB fucking_SRC
     "src/**.cpp"
@@ -18,7 +19,7 @@ file(GLOB fucking_SRC
 
 add_executable(${PROJECT_NAME} ${fucking_SRC})
 target_include_directories(${PROJECT_NAME} PRIVATE src external/glfw/include include)
-target_link_libraries(${PROJECT_NAME} PRIVATE GLAD glfw glm::glm OpenAL::OpenAL fastgltf::fastgltf)
+target_link_libraries(${PROJECT_NAME} PRIVATE GLAD glfw glm::glm OpenAL::OpenAL fastgltf::fastgltf freetype)
 
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different

@@ -28,6 +28,7 @@ namespace ASE {
         unsigned int VBO = 0;
         unsigned int EBO = 0;
 
+        Mesh3D() = default;
         Mesh3D(const std::vector<ASE::Vertex3D>& vertices, const std::vector<unsigned int>& indeces);
         Mesh3D(const std::vector<ASE::Vertex3D>& vertices);
         Mesh3D(const Mesh3D&) = delete;
@@ -51,6 +52,7 @@ namespace ASE {
         unsigned int VBO = 0;
         // unsigned int EBO;
 
+        Mesh2D() = default;
         Mesh2D(const std::vector<ASE::Vertex2D>& vertices);
         Mesh2D(const Mesh2D&) = delete;
         Mesh2D& operator=(const Mesh2D&) = delete;

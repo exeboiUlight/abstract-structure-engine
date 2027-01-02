@@ -79,8 +79,22 @@ ASE::Shader::Shader(const char* fragment, const char* vertex) {
     glDeleteShader(fragmentShader);
 }
 
+ASE::Shader::Shader(ASE::Shader&& other) noexcept
+    : shaderProgramm(other.shaderProgramm) {
+    other.shaderProgramm = 0;
+}
+
+ASE::Shader& ASE::Shader::operator=(ASE::Shader&& other) noexcept {
+    if (this != &other) {
+        glDeleteProgram(shaderProgramm);
+        shaderProgramm = other.shaderProgramm;
+        other.shaderProgramm = 0;
+    }
+    return *this;
+}
+
 ASE::Shader::~Shader() {
-    glDeleteProgram(shaderProgramm);
+    if (shaderProgramm != 0) glDeleteProgram(shaderProgramm);
 }
 
 void ASE::Shader::Use() {
